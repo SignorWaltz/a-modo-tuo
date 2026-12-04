@@ -8,10 +8,16 @@ const { hero } = home;
 <section class="hero" style={`--hero-bg: url(${hero.background})`}>
   <div class="hero__layout">
     <div class="hero__card">
-      <h5 class="hero__eyebrow">{hero.eyebrow}</h5>
       <h1 class="hero__title">{hero.titleLine1}</h1>
-      <h5 class="hero__subtitle">{hero.titleLine2}</h5>
-      <a class="btn hero__cta" href={hero.ctaHref} data-open-discount>{hero.ctaLabel}</a>
+      <div class="hero__description" set:html={hero.descriptionHtml} />
+      <a
+        class="btn hero__cta"
+        href={hero.ctaHref}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {hero.ctaLabel}
+      </a>
     </div>
 
     <Carousel
@@ -19,11 +25,10 @@ const { hero } = home;
       images={hero.slides}
       alt="Il negozio A Modo Tuo"
       perView={2.75}
-      perViewMobile={2}
       height="380px"
-      heightMobile="220px"
-      autoplay={5000}
-      arrows
+      arrows={true}
+      eager={true}
+      showWhatsApp={false}
     />
   </div>
 </section>
@@ -47,46 +52,39 @@ const { hero } = home;
     display: grid;
     justify-items: center;
     gap: 12px;
-    padding: 15px 20px 20px;
+    padding: 20px;
     background: #000000a3;
     text-align: center;
   }
 
-  .hero__eyebrow {
-    font-family: var(--font-body);
-    font-size: 20px;
-    font-weight: 200;
-    letter-spacing: 1.2px;
-    line-height: 1;
-    text-transform: capitalize;
-  }
-
-  .hero__title,
-  .hero__subtitle {
+  .hero__title {
     font-family: var(--font-display);
     font-weight: 900;
+    font-size: 32px;
     line-height: 1;
     letter-spacing: 0.3px;
     text-transform: uppercase;
   }
 
-  .hero__title {
-    font-size: 32px;
+  .hero__description {
+    display: grid;
+    gap: 8px;
+    margin-block: 4px;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.92);
   }
 
-  .hero__subtitle {
-    margin-top: -8px;
-    font-size: 19px;
+  .hero__description :global(p) {
+    margin: 0;
   }
 
   .hero__cta {
     margin-top: 8px;
     padding: 20px 30px;
     font-size: 12px;
-  }
-
-  .hero :global(.hero__carousel) {
-    padding-inline: 15px;
   }
 
   @media (min-width: 1025px) {
@@ -104,37 +102,24 @@ const { hero } = home;
     .hero__card {
       justify-items: start;
       gap: 14px;
-      padding: 15px 70px 25px;
+      padding: 25px 70px;
       text-align: left;
-    }
-
-    .hero__eyebrow {
-      font-size: 48px;
-      letter-spacing: 1.5px;
-    }
-
-    .hero__title,
-    .hero__subtitle {
-      letter-spacing: 4.8px;
     }
 
     .hero__title {
       font-size: 50px;
+      letter-spacing: 4.8px;
     }
 
-    .hero__subtitle {
-      margin-top: -6px;
-      font-size: 47px;
+    .hero__description {
+      margin-block: 6px;
+      font-size: 16px;
     }
 
     .hero__cta {
       margin-top: 6px;
       padding: 20px 33px;
       font-size: 18px;
-    }
-
-    .hero :global(.hero__carousel) {
-      padding-inline: 0;
     }
   }
 </style>

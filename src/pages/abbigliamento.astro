@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import PageIntro from "../components/PageIntro.astro";
+import Gallery from "../components/Gallery.astro";
+import { abbigliamentoGallery, abbigliamentoPage } from "../content/galleries";
+---
+
+<BaseLayout title={abbigliamentoPage.title} description={abbigliamentoPage.description}>
+  <PageHero title={abbigliamentoPage.title} />
+  <PageIntro textHtml={abbigliamentoPage.intro.textHtml} showLogo={false} />
+  <Gallery items={abbigliamentoGallery} />
+</BaseLayout>

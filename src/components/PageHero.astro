@@ -7,15 +7,16 @@ interface Props {
   label?: string;
   intro?: string;
   image?: string;
+  showLogo?: boolean;
 }
 
-const { title, label = "A modo tuo", intro, image = home.hero.background } = Astro.props;
+const { title, label, intro, image = home.hero.background, showLogo = true } = Astro.props;
 ---
 
 <section class="page-hero" style={`--page-hero: url(${image})`}>
-  <div class="page-hero__box">
-    <img class="page-hero__logo" src={site.logoMark} alt="" width="95" height="97" />
-    <h5 class="page-hero__label">{label}</h5>
+  <div class:list={["page-hero__box", { "page-hero__box--no-logo": !showLogo }]}>
+    {showLogo && <img class="page-hero__logo" src={site.logoMark} alt="" width="95" height="97" />}
+    {label && <h5 class="page-hero__label">{label}</h5>}
     <h1 class="page-hero__title">{title}</h1>
     {intro && <p class="page-hero__intro">{intro}</p>}
   </div>
@@ -38,6 +39,10 @@ const { title, label = "A modo tuo", intro, image = home.hero.background } = Ast
     width: min(100%, 586px);
     padding: 20px 20px 30px;
     background: #000000a3;
+  }
+
+  .page-hero__box--no-logo {
+    padding-block: 30px;
   }
 
   .page-hero__logo {
@@ -75,6 +80,10 @@ const { title, label = "A modo tuo", intro, image = home.hero.background } = Ast
     .page-hero__box {
       gap: 14px;
       padding: 20px 30px 35px;
+    }
+
+    .page-hero__box--no-logo {
+      padding-block: 35px;
     }
 
     .page-hero__logo {

@@ -8,58 +8,72 @@ export type GalleryItem = {
 
 const photos = url("/images/client/photos").replace(/\/$/, "");
 
-const toItems = (pairs: [thumb: string, full: string][], alt: string): GalleryItem[] =>
-  pairs.map(([thumb, full], i) => ({
-    src: `${photos}/${thumb}`,
-    full: `${photos}/${full}`,
-    alt: `${alt} ${i + 1}`,
-  }));
+const toNewGallery = (folder: string, count: number, alt: string): GalleryItem[] =>
+  Array.from({ length: count }, (_, i) => {
+    const src = url(`/images/client/new/${folder}/photo-${i + 1}.jpg`);
+    return {
+      src,
+      full: src,
+      alt: `${alt} ${i + 1}`,
+    };
+  });
 
-export const donnaGallery = toItems(
-  [
-    ["2200654512.jpeg", "IMG_1803.jpeg"],
-    ["3499679977.jpg", "01112023-DSC03823.jpg"],
-    ["854264006.jpeg", "IMG_1302.jpeg"],
-    ["3366642238.jpeg", "IMG_1781.jpeg"],
-    ["235853146.jpeg", "IMG_1780.jpeg"],
-    ["671459245.jpeg", "IMG_1775.jpeg"],
-    ["2755057030.jpeg", "IMG_1771.jpeg"],
-    ["3923493832.jpg", "01112023-DSC03672.jpg"],
-  ],
-  "Look donna",
+export const abbigliamentoGallery = toNewGallery(
+  "abbigliamento",
+  8,
+  "Abbigliamento A Modo Tuo",
 );
 
-export const outfitGallery = toItems(
-  [
-    ["1729906822.jpeg", "IMG_1744-Copia.jpeg"],
-    ["3137665694.jpeg", "IMG_1448.jpeg"],
-    ["2881902983.jpeg", "FullSizeRender-2024-03-09T173605.836.jpeg"],
-    ["2711954916.jpeg", "IMG_1169.jpeg"],
-    ["1873871869.jpeg", "IMG_0950.jpeg"],
-  ],
-  "Outfit",
+export const borseGallery = toNewGallery(
+  "borse",
+  6,
+  "Borsa artigianale A Modo Tuo",
 );
 
-export const donnaPage = {
-  title: "Donna",
+export const accessoriGallery: GalleryItem[] = Array.from({ length: 12 }, (_, i) => {
+  const src = url(`/images/client/new/accessori/slide-${i + 1}.jpg`);
+  return {
+    src,
+    full: src,
+    alt: `Accessori A Modo Tuo ${i + 1}`,
+  };
+});
+
+export const abbigliamentoPage = {
+  title: "Abbigliamento",
   description:
-    "Il nostro negozio di abbigliamento donna offre una vasta selezione di capi realizzati con passione e dedizione, tutto rigorosamente Made in Italy.",
+    "Controllo ogni capo uno a uno, scegliendo soprattutto aziende italiane e prodotti Made in Italy, affiancati da realtà internazionali selezionate con cura.",
   intro: {
-    label: "A MODO TUO",
-    title: "DONNA",
-    textHtml:
-      "Il nostro negozio di abbigliamento donna offre una vasta selezione di capi realizzati con passione e dedizione, con l’obiettivo di far risplendere la bellezza di ogni donna, tutto rigorosamente <strong>Made in Italy</strong>.",
+    textHtml: [
+      "<p>Controllo ogni capo uno a uno, e scelgo soprattutto aziende italiane e prodotti <strong>Made in Italy</strong>, dove qualità e giusto prezzo vanno di pari passo.</p>",
+      "<p>Non ho però chiuso le porte a realtà internazionali: <strong>in questi anni ho accolto brand esteri consolidati e giovani aziende nate da poco</strong>, sempre con la stessa cura e attenzione.</p>",
+    ].join(""),
   },
 };
 
-export const outfitPage = {
-  title: "Outfit",
-  description: "Tantissimi abbinamenti scelti con cura per rendere lo shopping un’esperienza piacevole e senza stress.",
+export const borsePage = {
+  title: "Borse",
+  heroTitle: "le'b bags",
+  description:
+    "Borse artigianali in pelle fatte a mano in provincia di Treviso dal marchio le’b: cartella 18, shopper, zaino classic e sacca zaino.",
   intro: {
-    label: "A MODO TUO",
-    title: "OUTFIT",
+    textHtml: [
+      "<p>Tra i marchi che ho scelto, uno mi sta particolarmente a cuore: <strong><em>le’b</em></strong>, <strong>piccola realtà artigiana in provincia di Treviso che crea borse in pelle interamente a mano</strong> (martellata, liscia, lavorata o scamosciata).<br />I pellami sono di prima qualità, perciò ogni borsa è diversa dall’altra.<br />Le linee sono semplici e pulite, non stancano mai.</p>",
+      "<p>Si va dalle tonalità classiche come il nero, il moro, il cammello o il blu, fino a ciò che stagionalmente piace; quest’anno il bordeaux.</p>",
+      "<p>Il loro cavallo di battaglia è la cartella 18.<br />Ci sono poi borse con pattina rettangolare, chiusura a cerniera o tracolla regolabile, modelli con frange (tornate protagoniste quest’anno!) o shopper.</p>",
+      "<p>C’è poi lo zaino classic, che segue la linea pulita della cartella 18.<br />Infine la sacca zaino è praticissima per chi, come me, vuole portarsi dietro casa (non ricordo più come facevo a vivere senza!).</p>",
+    ].join(""),
+  },
+};
+
+export const accessoriPage = {
+  title: "Accessori",
+  description:
+    "Accessori da A Modo Tuo a San Donà di Piave: scarpe, sciarpe, pashmine, calzini, berretti, guanti e prodotti per la cura dei capi.",
+  heroImage: url("/images/client/new/accessori/bg.jpg"),
+  intro: {
     textHtml:
-      "Tantissimi abbinamenti scelti con cura per rendere lo shopping un’esperienza piacevole e senza stress.<br />Che tu stia cercando l’abito perfetto per un’occasione speciale, un completo elegante per il lavoro o un look rilassato per il tempo libero, siamo qui per aiutarti a trovare ciò che meglio si adatta al tuo stile e alle tue esigenze.",
+      "<p>Da <em>A Modo Tuo</em> trovi abbigliamento e borse, ma anche scarpe, sciarpe, pashmine e calzini, oltre a berretti, guanti o prodotti per la cura dei capi.</p>",
   },
 };
 

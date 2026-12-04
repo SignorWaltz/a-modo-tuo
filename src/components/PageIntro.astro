@@ -2,20 +2,28 @@
 import { site } from "../content/site";
 
 interface Props {
-  label: string;
-  title: string;
+  label?: string;
+  title?: string;
   textHtml: string;
+  showLogo?: boolean;
 }
 
-const { label, title, textHtml } = Astro.props;
+const { label, title, textHtml, showLogo = true } = Astro.props;
+const isCompact = !showLogo && !title;
 ---
 
-<section class="page-intro container">
-  <img class="page-intro__logo" src={site.logoMark} alt="" width="177" height="181" />
-  <h6 class="section-label">{label}</h6>
-  <h2 class="section-title page-intro__title">{title}</h2>
-  <span class="divider"></span>
-  <p class="page-intro__text" set:html={textHtml} />
+<section class:list={["page-intro", "container", { "page-intro--compact": isCompact }]}>
+  {showLogo && <img class="page-intro__logo" src={site.logoMark} alt="" width="177" height="181" />}
+  {label && <h6 class="section-label">{label}</h6>}
+  {
+    title && (
+      <>
+        <h2 class="section-title page-intro__title">{title}</h2>
+        <span class="divider" />
+      </>
+    )
+  }
+  <div class="page-intro__text" set:html={textHtml} />
 </section>
 
 <style>
@@ -27,6 +35,14 @@ const { label, title, textHtml } = Astro.props;
     padding-block: 50px 20px;
   }
 
+  .page-intro--compact {
+    padding-block: 32px 16px;
+  }
+
+  .page-intro--compact .page-intro__text {
+    margin-top: 0;
+  }
+
   .page-intro__logo {
     width: 120px;
     height: auto;
@@ -35,11 +51,19 @@ const { label, title, textHtml } = Astro.props;
 
   .page-intro__title {
     font-size: 40px;
+    text-transform: none;
   }
 
   .page-intro__text {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
     margin: 12px 0 0;
     font-size: 15px;
+  }
+
+  .page-intro__text :global(p) {
+    margin: 0;
   }
 
   @media (min-width: 768px) {

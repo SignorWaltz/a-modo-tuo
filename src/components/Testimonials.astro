@@ -11,7 +11,6 @@ const stars = Array.from({ length: 5 }, (_, i) => Math.round(Math.min(1, Math.ma
 <section class="testimonials" aria-labelledby="reviews-title">
   <div class="container">
     <div class="testimonials__intro">
-      <h6 class="section-label">{heading.label}</h6>
       <h2 class="testimonials__title" id="reviews-title">{heading.title}</h2>
       <div class="testimonials__stars" role="img" aria-label={`Valutazione ${rating} su 5`}>
         {stars.map((fill) => <span class="testimonials__star" style={`--fill: ${fill}%`}>★</span>)}

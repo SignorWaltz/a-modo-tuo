@@ -1,74 +1,57 @@
 import { url } from "../lib/url";
+import { site } from "./site";
 
 const photos = url("/images/client/photos").replace(/\/$/, "");
 
 export const home = {
   hero: {
-    eyebrow: "Multi-brand clothing",
     titleLine1: "A modo tuo",
-    titleLine2: "Abbigliamento",
-    ctaLabel: "Richiedi il 10% di sconto",
-    ctaHref: "#sconto",
-    background: `${photos}/01112023-DSC03671.jpg`,
+    descriptionHtml:
+      "<p><em>In 5 anni ho seguito tante donne che volevano rinnovare il proprio armadio, ma non sapevano bene da dove iniziare.</em><br /><strong><em>Oggi, appena entrano in negozio, capisco subito di cos’hanno bisogno.</em></strong></p>",
+    ctaLabel: "Scopri tutte le collezioni",
+    ctaHref: site.social.instagram,
+    background: url("/images/client/new/hero/bg.jpg"),
     slides: [
-      `${photos}/01112023-DSC03741.jpg`,
-      `${photos}/01112023-DSC03672.jpg`,
-      `${photos}/01112023-DSC03668.jpg`,
+      url("/images/client/new/hero/slide-1.jpg"),
+      url("/images/client/new/hero/slide-2.jpg"),
+      url("/images/client/new/hero/slide-3.jpg"),
     ],
   },
   donna: {
-    label: "A MODO TUO",
-    title: "DONNA",
-    textHtml:
-      "Il nostro negozio di abbigliamento donna offre una vasta selezione di capi realizzati con passione e dedizione, con l’obiettivo di far risplendere la bellezza di ogni donna, tutto rigorosamente <strong>Made in Italy</strong>.",
-    ctaLabel: "Scopri di più",
-    ctaHref: url("/donna/"),
+    title: "A CHI È RIVOLTO",
+    textHtml: [
+      "<p>Se desideri un capo di qualità che <strong>rifletta la tua personalità</strong>, ma non sai bene cosa cerchi;</p>",
+      "<p>se <strong>quest’inverno vuoi vestirti comoda e calda</strong>, senza rinunciare al tuo stile;</p>",
+      "<p>se hai iniziato un percorso in palestra o dalla nutrizionista, oppure hai raggiunto un’età in cui <strong>il tuo corpo sta cambiando e ti senti disorientata</strong>, perché non riesci più a valorizzarlo come prima</p>",
+      "<p><strong><em>A Modo Tuo</em> è per te</strong> ❤️</p>",
+    ].join(""),
+    ctaLabel: "Prenota qui i tuoi capi",
+    ctaHref:
+      "https://wa.me/393934053279?text=" +
+      encodeURIComponent("Ciao Sabrina, ho visto un capo che mi piace e vorrei prenotarlo!"),
     images: [
-      `${photos}/01112023-DSC03664.jpg`,
-      `${photos}/01112023-DSC03673.jpg`,
-      `${photos}/01112023-DSC03692.jpg`,
+      url("/images/client/new/chi-e-rivolto/slide-1.jpg"),
+      url("/images/client/new/chi-e-rivolto/slide-2.jpg"),
+      url("/images/client/new/chi-e-rivolto/slide-3.jpg"),
+      url("/images/client/new/chi-e-rivolto/slide-4.jpg"),
     ],
   },
   outfit: {
-    label: "A MODO TUO",
-    title: "OUTFIT",
-    textHtml:
-      "Tantissimi abbinamenti scelti con cura per rendere lo shopping un’esperienza piacevole e senza stress.<br />Che tu stia cercando l’abito perfetto per un’occasione speciale per il lavoro o un look rilassato per il tempo libero.<br />Siamo qui per aiutarti a trovare ciò che meglio si adatta al tuo stile e alle tue esigenze.",
-    ctaLabel: "Scopri di più",
-    ctaHref: url("/outfit/"),
+    title: "CHI SONO",
+    textHtml: [
+      "<p>Sono Sabrina e nel 2021, a San Donà di Piave, ho aperto <em>A Modo Tuo</em>.<br />Il negozio è nato da un’idea coltivata a lungo e con una buona dose di coraggio.<br />È il mio spazio di pace; qui svuoto la mente, e vorrei che fosse lo stesso per le mie clienti.</p>",
+      "<p>Ho sempre lavorato nel mondo fashion, cominciando con l’intimo e le mercerie.<br /><em>L’intimo è tra i più difficili da vendere</em>, mi ripetevano. Io ho avuto la fortuna di avere una grande maestra, Barbara, che mi ha seguita e fatta appassionare ancora di più del mestiere.</p>",
+      "<p>Vendere è importante, certo, ma la tua soddisfazione viene prima ed io, con te, sarò sempre sincera.<br />Da qui non uscirai mai con un capo che non ti valorizza.<br /><strong>Dal mio negozio uscirai sempre e soltanto in un modo: <em>A Modo Tuo</em>.</strong></p>",
+    ].join(""),
     images: [
-      `${photos}/387821675_17978822642600482_6601575200855695947_n.jpg`,
-      `${photos}/282006109_324807766471457_3955117124687327101_n.jpg`,
-      `${photos}/307335827_397721949206516_789172187064779470_n.jpg`,
-      `${photos}/312125420_420549080257136_3468750510085600449_n.jpg`,
+      url("/images/client/new/chi-sono/slide-1.jpg"),
+      url("/images/client/new/chi-sono/slide-2.jpg"),
+      url("/images/client/new/chi-sono/slide-3.jpg"),
+      url("/images/client/new/chi-sono/slide-4.jpg"),
     ],
-  },
-  newsletter: {
-    label: "A MODO TUO",
-    title: "NEWSLETTER",
-    textHtml:
-      "Iscriviti alla nostra newsletter per ricevere<br />subito <b>10% di sconto</b> sul tuo primo acquisto",
-    ctaLabel: "Invia",
-    background: `${photos}/fondo-strutturato-del-tessuto-grigio-normale.jpg`,
   },
   reviews: {
-    label: "A MODO TUO",
     title: "COSA DICONO DI NOI",
-  },
-  contactBand: {
-    label: "ABBIGLIAMENTO",
-    title: "A MODO TUO",
-    background: `${photos}/moda-ritratto-di-giovane-donna-elegante.jpg`,
-    gallery: [
-      `${photos}/01112023-DSC03718.jpg`,
-      `${photos}/01112023-DSC03749.jpg`,
-      `${photos}/01112023-DSC03742.jpg`,
-    ],
-  },
-  discountPopup: {
-    titleHtml: "Richiedi subito il <strong>10% di sconto</strong>",
-    text: "Compila subito il modulo con la tua email",
-    image: `${photos}/01112023-DSC03671.jpg`,
   },
   fabric: `${photos}/fondo-strutturato-del-tessuto-grigio-normale.jpg`,
 };

@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import PageIntro from "../components/PageIntro.astro";
+import Gallery from "../components/Gallery.astro";
+import { borseGallery, borsePage } from "../content/galleries";
+---
+
+<BaseLayout title={borsePage.title} description={borsePage.description}>
+  <PageHero title={borsePage.heroTitle} />
+  <PageIntro textHtml={borsePage.intro.textHtml} showLogo={false} />
+  <Gallery items={borseGallery} />
+</BaseLayout>

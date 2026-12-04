@@ -3,10 +3,8 @@ import "../styles/global.css";
 import UtilityBar from "../components/UtilityBar.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import Newsletter from "../components/Newsletter.astro";
 import Testimonials from "../components/Testimonials.astro";
 import ContactMapBand from "../components/ContactMapBand.astro";
-import DiscountPopup from "../components/DiscountPopup.astro";
 import CookieBanner from "../components/CookieBanner.astro";
 import { site } from "../content/site";
 
@@ -50,18 +48,10 @@ const pageTitle = title.includes(site.name) ? title : `${title} - ${site.name}`;
     <SiteHeader />
     <main id="contenuto">
       <slot />
-      {
-        showSharedSections && (
-          <>
-            <Newsletter />
-            <Testimonials />
-          </>
-        )
-      }
+      {showSharedSections && <Testimonials />}
       {showContactBand && <ContactMapBand />}
     </main>
     <SiteFooter />
-    <DiscountPopup />
     <CookieBanner />
     <script>
       import "../scripts/site.ts";

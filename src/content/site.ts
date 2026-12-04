@@ -3,12 +3,11 @@ import { url } from "../lib/url";
 export const site = {
   name: "A Modo Tuo",
   legalName: "A Modo Tuo di Sabrina Ferrand",
-  tagline: "Multi-brand clothing",
   subtitle: "Abbigliamento",
   description:
     "A Modo Tuo Abbigliamento, punto di riferimento per l'abbigliamento donna a San Donà di Piave. Capi di qualità e Made in Italy.",
   phone: "+39 393 4053279",
-  phoneDisplay: "393 405 3279",
+  phoneDisplay: "+39 393 405 3279",
   email: "amodotuo.store@gmail.com",
   address: "Via XIII Martiri 107 San Donà di Piave (VE)",
   addressShort: "Via XIII Martiri 107",
@@ -40,14 +39,11 @@ export const site = {
   ],
   nav: [
     { label: "Home", href: url("/") },
-    { label: "Donna", href: url("/donna/") },
-    { label: "Outfit", href: url("/outfit/") },
+    { label: "Abbigliamento", href: url("/abbigliamento/") },
+    { label: "Borse", href: url("/borse/") },
+    { label: "Accessori", href: url("/accessori/") },
     { label: "Contatti", href: url("/contatti/") },
   ],
-  credit: {
-    label: "Orezero Web Agency",
-    href: "https://orezero.it/",
-  },
   footerLinks: [
     { label: "Privacy Policy", href: url("/privacy-policy/") },
     { label: "Cookies Policy", href: url("/cookie-policy-ue/") },

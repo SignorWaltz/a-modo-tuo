@@ -15,7 +15,7 @@ import { home } from "../content/home";
         </li>
         <li>
           <Icon name="phone" />
-          <a href={`tel:${site.phone.replace(/\s/g, "")}`}>+39 {site.phoneDisplay}</a>
+          <a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phoneDisplay}</a>
         </li>
         <li>
           <Icon name="envelope-open" />
@@ -59,9 +59,6 @@ import { home } from "../content/home";
           </>
         ))
       }
-    </p>
-    <p class="site-footer__credit">
-      Sito web sviluppato da <a href={site.credit.href} target="_blank" rel="noreferrer">{site.credit.label}</a>
     </p>
   </div>
 </footer>
@@ -156,10 +153,6 @@ import { home } from "../content/home";
 
   .site-footer__bottom a:hover {
     color: var(--color-white);
-  }
-
-  .site-footer__credit {
-    font-size: 10px;
   }
 
   @media (min-width: 768px) {

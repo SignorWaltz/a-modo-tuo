@@ -28,80 +28,177 @@ function initNav() {
   });
 }
 
-function initAutoCarousels() {
-  document.querySelectorAll<HTMLElement>("[data-carousel-auto]").forEach((root) => {
-    const track = root.querySelector<HTMLElement>("[data-carousel-auto-track]");
-    if (!track) return;
-    const count = Number(track.dataset.count) || 0;
-    const slides = Array.from(track.children) as HTMLElement[];
-    if (count < 2 || slides.length < count * 2) return;
+function initModernCarousels() {
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const delay = Number(root.dataset.autoplay) || 5000;
-    let index = 0;
-    let timer = 0;
-    let paused = false;
+  document.querySelectorAll<HTMLElement>("[data-modern-carousel]").forEach((root) => {
+    const track = root.querySelector<HTMLElement>("[data-modern-carousel-track]");
+    const slides = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-modern-carousel-slide]"));
+    if (!track || slides.length === 0) return;
+
+    const navPrev = root.querySelector<HTMLButtonElement>("[data-modern-carousel-prev]");
+    const navNext = root.querySelector<HTMLButtonElement>("[data-modern-carousel-next]");
+
+    const lightbox = root.querySelector<HTMLElement>("[data-modern-carousel-lightbox]");
+    const stage = root.querySelector<HTMLElement>("[data-modern-lightbox-stage]");
+    const figure = root.querySelector<HTMLElement>("[data-modern-lightbox-figure]");
+    const lightboxImg = root.querySelector<HTMLImageElement>("[data-modern-lightbox-img]");
+    const lightboxCounter = root.querySelector<HTMLElement>("[data-modern-lightbox-counter]");
+    const closeBtn = root.querySelector<HTMLButtonElement>("[data-modern-lightbox-close]");
+    const lightboxPrev = root.querySelector<HTMLButtonElement>("[data-modern-lightbox-prev]");
+    const lightboxNext = root.querySelector<HTMLButtonElement>("[data-modern-lightbox-next]");
+    const whatsappLink = root.querySelector<HTMLAnchorElement>("[data-modern-lightbox-whatsapp]");
+    const whatsappPhone = root.dataset.whatsappPhone || "393934053279";
+
+    const total = slides.length;
 
     const getStep = () => {
-      const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
+      const styles = getComputedStyle(track);
+      const gap = Number.parseFloat(styles.columnGap || styles.gap || "0") || 0;
       return slides[0].getBoundingClientRect().width + gap;
     };
 
-    const place = (animate: boolean) => {
-      track.style.transition = animate ? "" : "none";
-      track.style.transform = `translateX(-${index * getStep()}px)`;
-      if (!animate) void track.offsetWidth;
-    };
+    if (navPrev || navNext) {
+      const updateNavState = () => {
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        if (navPrev) navPrev.disabled = track.scrollLeft <= 2;
+        if (navNext) navNext.disabled = maxScroll <= 2 || track.scrollLeft >= maxScroll - 2;
+      };
 
-    const go = (delta: number) => {
-      if (delta < 0 && index === 0) {
-        index = count;
-        place(false);
+      let scrollRaf = 0;
+      const onScroll = () => {
+        scrollRaf = 0;
+        updateNavState();
+      };
+
+      track.addEventListener(
+        "scroll",
+        () => {
+          if (!scrollRaf) {
+            scrollRaf = window.requestAnimationFrame(onScroll);
+          }
+        },
+        { passive: true },
+      );
+
+      navPrev?.addEventListener("click", () => {
+        track.scrollBy({
+          left: -getStep(),
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+        });
+      });
+
+      navNext?.addEventListener("click", () => {
+        track.scrollBy({
+          left: getStep(),
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+        });
+      });
+
+      window.addEventListener("resize", updateNavState);
+      window.requestAnimationFrame(updateNavState);
+    }
+
+    if (!lightbox || !lightboxImg) return;
+
+    let activeIndex = 0;
+    let previouslyFocused: HTMLElement | null = null;
+    let previousBodyOverflow = "";
+
+    const renderLightbox = (index: number) => {
+      activeIndex = ((index % total) + total) % total;
+      const slide = slides[activeIndex];
+      const src = slide?.dataset.carouselSrc || "";
+      const alt = slide?.dataset.carouselAlt || "";
+
+      lightboxImg.src = src;
+      lightboxImg.alt = alt;
+
+      if (lightboxCounter) {
+        lightboxCounter.textContent = `${activeIndex + 1} / ${total}`;
       }
-      index += delta;
-      place(true);
+      if (whatsappLink) {
+        const text = `Ciao Sabrina, vorrei informazioni su: ${alt}`;
+        whatsappLink.href = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(text)}`;
+      }
     };
 
-    track.addEventListener("transitionend", () => {
-      if (index >= count) {
-        index -= count;
-        place(false);
+    const openLightbox = (index: number) => {
+      previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      renderLightbox(index);
+      previousBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      lightbox.hidden = false;
+      window.requestAnimationFrame(() => {
+        lightbox.classList.add("is-open");
+      });
+      closeBtn?.focus({ preventScroll: true });
+    };
+
+    const closeLightbox = () => {
+      if (lightbox.hidden) return;
+      lightbox.classList.remove("is-open");
+      lightbox.hidden = true;
+      document.body.style.overflow = previousBodyOverflow;
+      previouslyFocused?.focus({ preventScroll: true });
+      previouslyFocused = null;
+    };
+
+    slides.forEach((slide, index) => {
+      slide.addEventListener("click", () => openLightbox(index));
+    });
+
+    closeBtn?.addEventListener("click", closeLightbox);
+    lightboxPrev?.addEventListener("click", () => renderLightbox(activeIndex - 1));
+    lightboxNext?.addEventListener("click", () => renderLightbox(activeIndex + 1));
+
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox || event.target === stage || event.target === figure) {
+        closeLightbox();
       }
     });
 
-    const restart = () => {
-      window.clearInterval(timer);
-      timer = window.setInterval(() => {
-        if (!paused) go(1);
-      }, delay);
-    };
-
-    root.querySelector("[data-carousel-auto-prev]")?.addEventListener("click", () => {
-      go(-1);
-      restart();
+    document.addEventListener("keydown", (event) => {
+      if (lightbox.hidden) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeLightbox();
+      } else if (event.key === "ArrowLeft" && total > 1) {
+        event.preventDefault();
+        renderLightbox(activeIndex - 1);
+      } else if (event.key === "ArrowRight" && total > 1) {
+        event.preventDefault();
+        renderLightbox(activeIndex + 1);
+      }
     });
-    root.querySelector("[data-carousel-auto-next]")?.addEventListener("click", () => {
-      go(1);
-      restart();
-    });
-    root.addEventListener("mouseenter", () => (paused = true));
-    root.addEventListener("mouseleave", () => (paused = false));
 
-    let startX = 0;
-    track.addEventListener("pointerdown", (event) => (startX = event.clientX), { passive: true });
-    track.addEventListener(
-      "pointerup",
+    let touchStartX = 0;
+    let touchStartY = 0;
+    lightbox.addEventListener(
+      "touchstart",
       (event) => {
-        const dx = event.clientX - startX;
-        if (Math.abs(dx) < 40) return;
-        go(dx < 0 ? 1 : -1);
-        restart();
+        const touch = event.changedTouches[0];
+        if (!touch) return;
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
       },
       { passive: true },
     );
 
-    window.addEventListener("resize", () => place(false));
-    place(false);
-    restart();
+    lightbox.addEventListener(
+      "touchend",
+      (event) => {
+        if (total <= 1) return;
+        const touch = event.changedTouches[0];
+        if (!touch) return;
+        const dx = touch.clientX - touchStartX;
+        const dy = touch.clientY - touchStartY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+          renderLightbox(activeIndex + (dx < 0 ? 1 : -1));
+        }
+      },
+      { passive: true },
+    );
   });
 }
 
@@ -177,44 +274,6 @@ function initCarousel() {
   }
 }
 
-function initDiscountPopup() {
-  const popup = document.querySelector<HTMLElement>("[data-discount-popup]");
-  if (!popup) return;
-
-  const storageKey = "amodotuo-discount-seen";
-  const openers = document.querySelectorAll<HTMLElement>("[data-open-discount], a[href='#sconto']");
-
-  const open = () => {
-    popup.hidden = false;
-    document.body.style.overflow = "hidden";
-  };
-
-  const close = () => {
-    popup.hidden = true;
-    document.body.style.overflow = "";
-    localStorage.setItem(storageKey, "1");
-  };
-
-  openers.forEach((el) => {
-    el.addEventListener("click", (event) => {
-      event.preventDefault();
-      open();
-    });
-  });
-
-  popup.addEventListener("click", (event) => {
-    const target = event.target;
-    if (!(target instanceof Element)) return;
-    if (target.closest("[data-discount-close]")) close();
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !popup.hidden) close();
-  });
-
-  if (!localStorage.getItem(storageKey)) open();
-}
-
 function initCookieBanner() {
   const banner = document.querySelector<HTMLElement>("[data-cookie-banner]");
   if (!banner) return;
@@ -245,6 +304,194 @@ function initCookieBanner() {
   });
 }
 
+function initLookbookGallery() {
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.querySelectorAll<HTMLElement>("[data-lookbook-gallery]").forEach((root) => {
+    const track = root.querySelector<HTMLElement>("[data-gallery-track]");
+    const cards = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-gallery-item]"));
+    if (!track || cards.length === 0) return;
+
+    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-gallery-dot]"));
+    const mobileCounter = root.querySelector<HTMLElement>("[data-gallery-mobile-counter]");
+    const lightbox = root.querySelector<HTMLElement>("[data-gallery-lightbox]");
+    const stage = root.querySelector<HTMLElement>("[data-lightbox-stage]");
+    const figure = root.querySelector<HTMLElement>("[data-lightbox-figure]");
+    const lightboxImg = root.querySelector<HTMLImageElement>("[data-lightbox-img]");
+    const lightboxCounter = root.querySelector<HTMLElement>("[data-lightbox-counter]");
+    const closeBtn = root.querySelector<HTMLButtonElement>("[data-lightbox-close]");
+    const prevBtn = root.querySelector<HTMLButtonElement>("[data-lightbox-prev]");
+    const nextBtn = root.querySelector<HTMLButtonElement>("[data-lightbox-next]");
+    const whatsappLink = root.querySelector<HTMLAnchorElement>("[data-lightbox-whatsapp]");
+    const whatsappPhone = root.dataset.whatsappPhone || "393934053279";
+
+    const total = cards.length;
+    let mobileIndex = 0;
+
+    const setMobileActive = (index: number) => {
+      const clamped = Math.min(Math.max(0, index), total - 1);
+      mobileIndex = clamped;
+      dots.forEach((dot, i) => {
+        const active = i === clamped;
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-current", active ? "true" : "false");
+      });
+      if (mobileCounter) {
+        mobileCounter.textContent = `${clamped + 1} / ${total}`;
+      }
+    };
+
+    const getTrackPaddingLeft = () => Number.parseFloat(getComputedStyle(track).paddingLeft) || 0;
+
+    let scrollRaf = 0;
+    const syncFromScroll = () => {
+      scrollRaf = 0;
+      if (track.scrollWidth <= track.clientWidth + 2) return;
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) {
+        if (mobileIndex !== total - 1) setMobileActive(total - 1);
+        return;
+      }
+      const paddingLeft = getTrackPaddingLeft();
+      let closest = 0;
+      let minDistance = Number.POSITIVE_INFINITY;
+      cards.forEach((card, i) => {
+        const distance = Math.abs(card.offsetLeft - paddingLeft - track.scrollLeft);
+        if (distance < minDistance) {
+          minDistance = distance;
+          closest = i;
+        }
+      });
+      if (closest !== mobileIndex) {
+        setMobileActive(closest);
+      }
+    };
+
+    track.addEventListener(
+      "scroll",
+      () => {
+        if (!scrollRaf) {
+          scrollRaf = window.requestAnimationFrame(syncFromScroll);
+        }
+      },
+      { passive: true },
+    );
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener("click", () => {
+        const targetCard = cards[index];
+        if (!targetCard) return;
+        const left = targetCard.offsetLeft - getTrackPaddingLeft();
+        track.scrollTo({
+          left,
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+        });
+        setMobileActive(index);
+      });
+    });
+
+    if (!lightbox || !lightboxImg) return;
+
+    let activeIndex = 0;
+    let previouslyFocused: HTMLElement | null = null;
+    let previousBodyOverflow = "";
+
+    const renderLightbox = (index: number) => {
+      activeIndex = ((index % total) + total) % total;
+      const card = cards[activeIndex];
+      const fullSrc = card?.dataset.galleryFull || "";
+      const alt = card?.dataset.galleryAlt || "";
+
+      lightboxImg.src = fullSrc;
+      lightboxImg.alt = alt;
+
+      if (lightboxCounter) {
+        lightboxCounter.textContent = `${activeIndex + 1} / ${total}`;
+      }
+      if (whatsappLink) {
+        const text = `Ciao Sabrina, vorrei informazioni su: ${alt}`;
+        whatsappLink.href = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(text)}`;
+      }
+    };
+
+    const openLightbox = (index: number) => {
+      previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      renderLightbox(index);
+      previousBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      lightbox.hidden = false;
+      window.requestAnimationFrame(() => {
+        lightbox.classList.add("is-open");
+      });
+      closeBtn?.focus({ preventScroll: true });
+    };
+
+    const closeLightbox = () => {
+      if (lightbox.hidden) return;
+      lightbox.classList.remove("is-open");
+      lightbox.hidden = true;
+      document.body.style.overflow = previousBodyOverflow;
+      previouslyFocused?.focus({ preventScroll: true });
+      previouslyFocused = null;
+    };
+
+    cards.forEach((card, index) => {
+      card.addEventListener("click", () => openLightbox(index));
+    });
+
+    closeBtn?.addEventListener("click", closeLightbox);
+    prevBtn?.addEventListener("click", () => renderLightbox(activeIndex - 1));
+    nextBtn?.addEventListener("click", () => renderLightbox(activeIndex + 1));
+
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox || event.target === stage || event.target === figure) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (lightbox.hidden) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeLightbox();
+      } else if (event.key === "ArrowLeft" && total > 1) {
+        event.preventDefault();
+        renderLightbox(activeIndex - 1);
+      } else if (event.key === "ArrowRight" && total > 1) {
+        event.preventDefault();
+        renderLightbox(activeIndex + 1);
+      }
+    });
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    lightbox.addEventListener(
+      "touchstart",
+      (event) => {
+        const touch = event.changedTouches[0];
+        if (!touch) return;
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
+      },
+      { passive: true },
+    );
+
+    lightbox.addEventListener(
+      "touchend",
+      (event) => {
+        if (total <= 1) return;
+        const touch = event.changedTouches[0];
+        if (!touch) return;
+        const dx = touch.clientX - touchStartX;
+        const dy = touch.clientY - touchStartY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+          renderLightbox(activeIndex + (dx < 0 ? 1 : -1));
+        }
+      },
+      { passive: true },
+    );
+  });
+}
+
 function initForms() {
   document.querySelectorAll<HTMLFormElement>("[data-local-form]").forEach((form) => {
     form.addEventListener("submit", (event) => {
@@ -262,8 +509,8 @@ function initForms() {
 
 initUtilityBar();
 initNav();
-initAutoCarousels();
+initModernCarousels();
 initCarousel();
-initDiscountPopup();
+initLookbookGallery();
 initCookieBanner();
 initForms();

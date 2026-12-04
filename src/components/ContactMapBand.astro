@@ -1,7 +1,5 @@
 ---
-import Carousel from "./Carousel.astro";
 import Icon from "./Icon.astro";
-import { home } from "../content/home";
 import { site } from "../content/site";
 
 interface Props {
@@ -9,8 +7,6 @@ interface Props {
 }
 
 const { variant = "band" } = Astro.props;
-const { contactBand } = home;
-const isBand = variant === "band";
 
 const items = [
   { icon: "building" as const, title: "Indirizzo", text: site.address },
@@ -19,42 +15,8 @@ const items = [
 ];
 ---
 
-<section
-  class:list={["contact-band", `contact-band--${variant}`]}
-  style={isBand ? `--band-bg: url(${contactBand.background})` : undefined}
->
+<section class:list={["contact-band", `contact-band--${variant}`]}>
   <div class="container">
-    <div class="contact-band__intro">
-      {
-        isBand ? (
-          <>
-            <h6 class="section-label">{contactBand.label}</h6>
-            <h2 class="contact-band__title">{contactBand.title}</h2>
-          </>
-        ) : (
-          <h6 class="section-label">
-            {contactBand.title} {contactBand.label}
-          </h6>
-        )
-      }
-      <span class="contact-band__divider" aria-hidden="true"></span>
-    </div>
-
-    {
-      isBand && (
-        <Carousel
-          class="contact-band__gallery"
-          images={contactBand.gallery}
-          alt="Il negozio"
-          perView={2}
-          perViewMobile={1.2}
-          height="372px"
-          heightMobile="240px"
-          autoplay={2000}
-        />
-      )
-    }
-
     <div class="contact-band__row">
       <aside class="contact-band__social" aria-label="Social">
         <a href={site.social.facebook} target="_blank" rel="noreferrer" aria-label="Facebook"><Icon name="facebook" /></a>
@@ -95,57 +57,15 @@ const items = [
 <style>
   .contact-band {
     padding-block: 40px 0;
-  }
-
-  .contact-band--band {
-    color: var(--color-white);
-    background:
-      linear-gradient(rgba(0, 0, 0, 0.13), rgba(0, 0, 0, 0.13)),
-      var(--band-bg) center / cover;
+    background: var(--color-white);
   }
 
   .contact-band--page {
-    padding-block: 25px 0;
-    background: var(--color-white);
-  }
-
-  .contact-band__intro {
-    display: grid;
-    justify-items: center;
-    gap: 12px;
-    margin-bottom: 25px;
-    text-align: center;
-  }
-
-  .contact-band--band .section-label {
-    color: var(--color-white);
-  }
-
-  .contact-band--page .section-label {
-    color: var(--color-black);
-    font-size: 16px;
-  }
-
-  .contact-band__title {
-    font-size: 38px;
-    color: var(--color-white);
-  }
-
-  .contact-band__divider {
-    display: block;
-    width: 2px;
-    height: 10px;
-    margin-top: 10px;
-    background: var(--color-white);
-  }
-
-  .contact-band--page .contact-band__divider {
-    background: var(--color-black);
+    padding-block: 35px 0;
   }
 
   .contact-band__row {
     display: grid;
-    margin-top: 30px;
   }
 
   .contact-band__social {
@@ -239,25 +159,16 @@ const items = [
 
   @media (min-width: 768px) {
     .contact-band {
-      padding-bottom: 80px;
+      padding-block: 60px 80px;
     }
 
-    .contact-band__title {
-      font-size: 70px;
-    }
-
-    .contact-band--page .section-label {
-      font-size: 18px;
+    .contact-band--page {
+      padding-block: 50px 80px;
     }
 
     .contact-band__row {
       grid-template-columns: 105px 461px minmax(0, 1fr);
       align-items: start;
-      margin-top: 60px;
-    }
-
-    .contact-band--page .contact-band__row {
-      margin-top: 15px;
     }
 
     .contact-band__social {

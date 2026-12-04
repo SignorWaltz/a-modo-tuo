@@ -1,16 +1,15 @@
 ---
-import Icon from "./Icon.astro";
+import { site } from "../content/site";
 
 interface Props {
   images: string[];
   alt: string;
   perView?: number;
-  perViewMobile?: number;
   gap?: number;
   height?: string;
-  heightMobile?: string;
-  autoplay?: number;
   arrows?: boolean;
+  eager?: boolean;
+  showWhatsApp?: boolean;
   class?: string;
 }
 
@@ -18,114 +17,491 @@ const {
   images,
   alt,
   perView = 2,
-  perViewMobile = 1,
   gap = 20,
   height = "390px",
-  heightMobile = height,
-  autoplay = 5000,
   arrows = false,
+  eager = false,
+  showWhatsApp = true,
   class: className,
 } = Astro.props;
 
-const slides = [...images, ...images];
+const whatsappPhone = site.phone.replace(/\D/g, "");
 ---
 
-<div
-  class:list={["carousel", className]}
-  data-carousel-auto
-  data-autoplay={autoplay}
-  style={`--per-view: ${perView}; --per-view-mobile: ${perViewMobile}; --gap: ${gap}px; --slide-h: ${height}; --slide-h-mobile: ${heightMobile}`}
->
-  <div class="carousel__viewport">
-    <div class="carousel__track" data-carousel-auto-track data-count={images.length}>
-      {
-        slides.map((src, index) => (
-          <figure class="carousel__slide" aria-hidden={index >= images.length ? "true" : undefined}>
-            <img src={src} alt={index < images.length ? `${alt} ${index + 1}` : ""} loading="lazy" />
+{
+  images.length > 0 && (
+    <div
+      class:list={["carousel", className]}
+      data-modern-carousel
+      data-whatsapp-phone={whatsappPhone}
+      style={`--per-view: ${perView}; --gap: ${gap}px; --slide-h: ${height};`}
+    >
+      <div class="carousel__viewport">
+        <div class="carousel__track" data-modern-carousel-track>
+          {images.map((src, index) => {
+            const slideAlt = `${alt} ${index + 1}`;
+            return (
+              <button
+                type="button"
+                class="carousel__slide"
+                data-modern-carousel-slide
+                data-carousel-index={index}
+                data-carousel-src={src}
+                data-carousel-alt={slideAlt}
+                aria-label={`Ingrandisci foto: ${slideAlt}`}
+              >
+                <img
+                  src={src}
+                  alt={slideAlt}
+                  loading={eager ? "eager" : "lazy"}
+                  decoding="async"
+                />
+              </button>
+            );
+          })}
+        </div>
+
+        {arrows && images.length > 1 && (
+          <>
+            <button
+              class="carousel__nav carousel__nav--prev"
+              type="button"
+              aria-label="Slide precedente"
+              data-modern-carousel-prev
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+            <button
+              class="carousel__nav carousel__nav--next"
+              type="button"
+              aria-label="Slide successiva"
+              data-modern-carousel-next
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          </>
+        )}
+      </div>
+
+      <div
+        class:list={["carousel-lightbox", { "carousel-lightbox--no-footer": !showWhatsApp }]}
+        data-modern-carousel-lightbox
+        role="dialog"
+        aria-modal="true"
+        aria-label={alt}
+        hidden
+      >
+        <div class="carousel-lightbox__header">
+          <span class="carousel-lightbox__counter" data-modern-lightbox-counter aria-live="polite">
+            1 / {images.length}
+          </span>
+          <button
+            type="button"
+            class="carousel-lightbox__close"
+            data-modern-lightbox-close
+            aria-label="Chiudi"
+          >
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <div class="carousel-lightbox__stage" data-modern-lightbox-stage>
+          {images.length > 1 && (
+            <button
+              type="button"
+              class="carousel-lightbox__nav carousel-lightbox__nav--prev"
+              data-modern-lightbox-prev
+              aria-label="Foto precedente"
+            >
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+          )}
+
+          <figure class="carousel-lightbox__figure" data-modern-lightbox-figure>
+            <img class="carousel-lightbox__img" data-modern-lightbox-img src="" alt="" />
           </figure>
-        ))
-      }
+
+          {images.length > 1 && (
+            <button
+              type="button"
+              class="carousel-lightbox__nav carousel-lightbox__nav--next"
+              data-modern-lightbox-next
+              aria-label="Foto successiva"
+            >
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          )}
+        </div>
+
+        {showWhatsApp && (
+          <div class="carousel-lightbox__footer">
+            <a
+              class="carousel-lightbox__whatsapp"
+              data-modern-lightbox-whatsapp
+              href={`https://wa.me/${whatsappPhone}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.49 0 .16 5.33.16 11.89c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.84 11.84 0 0 0 5.72 1.46h.01c6.56 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.43-8.43Zm-8.47 18.3h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.88 9.88Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
+              </svg>
+              <span>Chiedi informazioni su WhatsApp</span>
+            </a>
+          </div>
+        )}
+      </div>
     </div>
-  </div>
-  {
-    arrows && (
-      <>
-        <button class="carousel__nav carousel__nav--prev" type="button" aria-label="Slide precedente" data-carousel-auto-prev>
-          <Icon name="chevron-left" />
-        </button>
-        <button class="carousel__nav carousel__nav--next" type="button" aria-label="Slide successiva" data-carousel-auto-next>
-          <Icon name="chevron-right" />
-        </button>
-      </>
-    )
-  }
-</div>
+  )
+}
 
 <style>
   .carousel {
+    --carousel-focus: var(--color-black);
+
     position: relative;
     min-width: 0;
   }
 
   .carousel__viewport {
-    overflow: hidden;
+    position: relative;
+    min-width: 0;
   }
 
+  /* Mobile (< 768px): Native Horizontal Scroll-Snap "Peek" Carousel */
   .carousel__track {
     display: flex;
-    gap: var(--gap);
-    transition: transform 0.5s ease;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 12px;
+    padding-inline: 4px;
+    scroll-padding-inline: 4px;
+  }
+
+  .carousel__track::-webkit-scrollbar {
+    display: none;
   }
 
   .carousel__slide {
-    flex: 0 0 calc((100% - var(--gap) * (var(--per-view-mobile) - 1)) / var(--per-view-mobile));
+    position: relative;
+    display: block;
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+    aspect-ratio: 3 / 4;
+    padding: 0;
     margin: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: #f5f3f0;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .carousel__slide:focus-visible {
+    outline: 2px solid var(--carousel-focus);
+    outline-offset: 3px;
   }
 
   .carousel__slide img {
     display: block;
     width: 100%;
-    height: var(--slide-h-mobile);
+    height: 100%;
     object-fit: cover;
-    border-radius: 7px;
+    object-position: center 20%;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
+  /* Hide desktop arrows on mobile for unobstructed thumb swipe */
   .carousel__nav {
+    display: none;
+  }
+
+  /* Desktop (>= 768px): Side-by-side Scroll-Snap Carousel with Arrows & Hover Zoom */
+  @media (min-width: 768px) {
+    .carousel__track {
+      gap: var(--gap);
+      padding-inline: 0;
+      scroll-padding-inline: 0;
+    }
+
+    .carousel__slide {
+      flex: 0 0 calc((100% - var(--gap) * (var(--per-view) - 1)) / var(--per-view));
+      aspect-ratio: auto;
+      height: var(--slide-h);
+    }
+
+    .carousel__slide:hover img,
+    .carousel__slide:focus-visible img {
+      transform: scale(1.04);
+    }
+
+    .carousel__nav {
+      position: absolute;
+      top: 50%;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 999px;
+      background: rgba(12, 12, 12, 0.56);
+      color: var(--color-white);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      cursor: pointer;
+      transform: translateY(-50%);
+      transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .carousel__nav:hover:not(:disabled) {
+      background: rgba(12, 12, 12, 0.82);
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .carousel__nav:focus-visible {
+      outline: 2px solid var(--color-white);
+      outline-offset: 2px;
+    }
+
+    .carousel__nav:disabled {
+      opacity: 0.3;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .carousel__nav--prev {
+      left: 12px;
+    }
+
+    .carousel__nav--next {
+      right: 12px;
+    }
+  }
+
+  /* Full-Screen Editorial Lightbox (matches Gallery.astro) */
+  .carousel-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 16px 20px 24px;
+    background: rgba(12, 12, 12, 0.94);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: var(--color-white);
+    opacity: 0;
+    transition: opacity 0.22s ease;
+  }
+
+  .carousel-lightbox--no-footer {
+    grid-template-rows: auto 1fr;
+  }
+
+  .carousel-lightbox.is-open {
+    opacity: 1;
+  }
+
+  .carousel-lightbox[hidden] {
+    display: none;
+  }
+
+  .carousel-lightbox__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .carousel-lightbox__counter {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.78);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .carousel-lightbox__close,
+  .carousel-lightbox__nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    background: rgba(12, 12, 12, 0.45);
+    color: var(--color-white);
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .carousel-lightbox__close {
+    font-size: 26px;
+    font-weight: 300;
+    line-height: 1;
+  }
+
+  .carousel-lightbox__close:hover,
+  .carousel-lightbox__nav:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+
+  .carousel-lightbox__close:focus-visible,
+  .carousel-lightbox__nav:focus-visible,
+  .carousel-lightbox__whatsapp:focus-visible {
+    outline: 2px solid var(--color-white);
+    outline-offset: 3px;
+  }
+
+  .carousel-lightbox__stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    padding-block: 12px;
+  }
+
+  .carousel-lightbox__figure {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  .carousel-lightbox__img {
+    max-width: 90vw;
+    max-height: 76vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .carousel-lightbox__nav {
     position: absolute;
     top: 50%;
-    z-index: 2;
-    display: grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: rgba(255, 255, 255, 0.9);
-    cursor: pointer;
     transform: translateY(-50%);
+    z-index: 2;
   }
 
-  .carousel__nav :global(svg) {
-    width: 25px;
-    height: 25px;
+  .carousel-lightbox__nav--prev {
+    left: 0;
   }
 
-  .carousel__nav--prev {
-    left: 4px;
+  .carousel-lightbox__nav--next {
+    right: 0;
   }
 
-  .carousel__nav--next {
-    right: 4px;
+  .carousel-lightbox__footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 8px;
+  }
+
+  .carousel-lightbox__whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--color-white);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .carousel-lightbox__whatsapp:hover {
+    background: var(--color-white);
+    border-color: var(--color-white);
+    color: var(--color-black);
   }
 
   @media (min-width: 768px) {
-    .carousel__slide {
-      flex-basis: calc((100% - var(--gap) * (var(--per-view) - 1)) / var(--per-view));
+    .carousel-lightbox {
+      padding: 24px 36px 28px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .carousel__slide img,
+    .carousel__nav,
+    .carousel-lightbox,
+    .carousel-lightbox__close,
+    .carousel-lightbox__nav,
+    .carousel-lightbox__whatsapp {
+      transition: none;
     }
 
-    .carousel__slide img {
-      height: var(--slide-h);
+    .carousel__slide:hover img,
+    .carousel__slide:focus-visible img {
+      transform: none;
     }
   }
 </style>

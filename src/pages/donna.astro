@@ -1,13 +1,24 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHero from "../components/PageHero.astro";
-import PageIntro from "../components/PageIntro.astro";
-import Gallery from "../components/Gallery.astro";
-import { donnaGallery, donnaPage } from "../content/galleries";
+import { url } from "../lib/url";
+
+const target = url("/abbigliamento/");
 ---
 
-<BaseLayout title={donnaPage.title} description={donnaPage.description}>
-  <PageHero title={donnaPage.title} />
-  <PageIntro {...donnaPage.intro} />
-  <Gallery items={donnaGallery} />
-</BaseLayout>
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={target} />
+    <title>Reindirizzamento ad Abbigliamento - A Modo Tuo</title>
+  </head>
+  <body>
+    <p>
+      Reindirizzamento in corso verso <a href={target}>Abbigliamento</a>…
+    </p>
+    <script is:inline define:vars={{ target }}>
+      window.location.replace(target);
+    </script>
+  </body>
+</html>
