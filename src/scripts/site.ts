@@ -274,32 +274,19 @@ function initCarousel() {
   }
 }
 
-function initCookieBanner() {
-  const banner = document.querySelector<HTMLElement>("[data-cookie-banner]");
-  if (!banner) return;
-  const storageKey = "amodotuo-cookie-consent";
-  if (localStorage.getItem(storageKey)) return;
+function initMapEmbed() {
+  document.querySelectorAll<HTMLElement>("[data-map-container]").forEach((container) => {
+    const button = container.querySelector<HTMLButtonElement>("[data-map-load]");
+    const mapSrc = container.dataset.mapSrc;
+    if (!button || !mapSrc) return;
 
-  banner.hidden = false;
-  const categories = banner.querySelector<HTMLElement>("[data-cookie-categories]");
-  const save = banner.querySelector<HTMLElement>("[data-cookie-choice='save']");
-
-  banner.querySelector("[data-cookie-preferences]")?.addEventListener("click", () => {
-    if (categories) categories.hidden = !categories.hidden;
-    if (save) save.hidden = !save.hidden;
-  });
-
-  banner.querySelectorAll<HTMLElement>("[data-cookie-choice]").forEach((button) => {
     button.addEventListener("click", () => {
-      const choice = button.dataset.cookieChoice;
-      const accepted =
-        choice === "accept"
-          ? ["preferences", "statistics", "marketing"]
-          : choice === "save"
-            ? Array.from(banner.querySelectorAll<HTMLInputElement>("input:checked")).map((input) => input.name)
-            : [];
-      localStorage.setItem(storageKey, JSON.stringify({ functional: true, accepted }));
-      banner.hidden = true;
+      const iframe = document.createElement("iframe");
+      iframe.src = mapSrc;
+      iframe.title = container.dataset.mapTitle || "Mappa";
+      iframe.loading = "lazy";
+      iframe.referrerPolicy = "no-referrer-when-downgrade";
+      container.replaceChildren(iframe);
     });
   });
 }
@@ -505,4 +492,4 @@ initNav();
 initModernCarousels();
 initCarousel();
 initLookbookGallery();
-initCookieBanner();
+initMapEmbed();

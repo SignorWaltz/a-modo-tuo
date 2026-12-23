@@ -75,13 +75,12 @@ const privacy: LegalDocument = {
           text: "I sistemi informatici e l’infrastruttura di hosting preposti al funzionamento del sito possono registrare, nel corso del normale esercizio, dati tecnici la cui trasmissione è implicita nell’uso dei protocolli di comunicazione Internet (ad esempio indirizzo IP, data e ora della richiesta, tipo di browser, sistema operativo e pagina richiesta).",
         },
         {
-          label: "Preferenze tecniche locali",
-          text: "Il sito memorizza localmente nel browser dell’utente la scelta effettuata sul banner cookie tramite la chiave tecnica di localStorage «amodotuo-cookie-consent». Tale informazione rimane sul dispositivo dell’utente e non è associata ad attività di profilazione.",
-        },
-        {
           label: "Dati forniti volontariamente dall’utente",
           text: "Quando l’utente sceglie di contattare il negozio tramite email, telefono o WhatsApp, vengono trattati i dati volontariamente comunicati (ad esempio nome, numero di telefono, indirizzo email, contenuto del messaggio ed eventuali dettagli su taglie, capi o spedizioni richieste).",
         },
+      ],
+      afterParagraphs: [
+        "Il sito non utilizza cookie di prima parte, cookie di profilazione, marketing o analytics, né memorizza dati nel localStorage del browser. Proprio perché non vengono caricati cookie non essenziali all’apertura delle pagine, il sito non presenta un banner di consenso cookie.",
       ],
     },
     {
@@ -102,10 +101,6 @@ const privacy: LegalDocument = {
           label: "Adempimento di obblighi normativi e fiscali",
           text: "ottemperare a obblighi previsti da leggi, regolamenti o richieste delle autorità competenti in caso di acquisto concluso con il negozio. Base giuridica: adempimento di un obbligo legale (art. 6, par. 1, lett. c GDPR).",
         },
-        {
-          label: "Memorizzazione delle preferenze cookie",
-          text: "ricordare la scelta espressa dall’utente sul banner informativo alla navigazione successiva. Base giuridica: adempimento di obblighi normativi e legittimo interesse alla corretta gestione tecnica del sito (art. 6, par. 1, lett. c ed f GDPR).",
-        },
       ],
     },
     {
@@ -125,10 +120,10 @@ const privacy: LegalDocument = {
         },
         {
           label: "Google Maps (maps.google.com)",
-          text: "mappa interattiva incorporata tramite iframe nella sezione Contatti per mostrare la sede del negozio. L’interazione con il riquadro della mappa può comportare la trasmissione di dati tecnici e l’utilizzo di cookie da parte di Google secondo le proprie policy.",
+          text: "nella sezione Contatti la mappa interattiva è bloccata per impostazione predefinita e non invia richieste né installa cookie di terze parti al caricamento della pagina. Viene caricata solo su richiesta esplicita dell’utente tramite il pulsante «Carica mappa Google Maps»; da quel momento Google può trattare dati tecnici (come l’indirizzo IP) e utilizzare cookie secondo le proprie policy.",
           link: {
-            label: "Termini di servizio Google Maps",
-            href: "https://www.google.com/intl/it_IT/help/terms_maps/",
+            label: "Privacy Policy Google",
+            href: "https://policies.google.com/privacy",
             external: true,
           },
         },
@@ -164,10 +159,6 @@ const privacy: LegalDocument = {
         {
           label: "Log tecnici di hosting",
           text: "conservati dal fornitore del servizio di hosting per il tempo strettamente necessario alla sicurezza, alla manutenzione tecnica e agli eventuali obblighi di legge.",
-        },
-        {
-          label: "Preferenza nel localStorage",
-          text: "la chiave «amodotuo-cookie-consent» resta memorizzata nel browser dell’utente fino alla cancellazione manuale dei dati del sito.",
         },
         {
           label: "Contatti via email, telefono o WhatsApp",
@@ -221,11 +212,11 @@ const privacy: LegalDocument = {
     {
       heading: "9. Ulteriori informazioni e aggiornamenti",
       paragraphs: [
-        "Per i dettagli sulle tecnologie di archiviazione locale e sulle risorse di terze parti incorporate, consulta la pagina dedicata:",
+        "Per i dettagli sull’assenza di cookie di prima parte e sul funzionamento dei servizi di terze parti, consulta la pagina dedicata:",
       ],
       items: [
         {
-          text: "Informazioni su localStorage, Google Maps e Google Fonts.",
+          text: "Informazioni su Google Maps (caricamento su richiesta), Google Fonts e link esterni.",
           link: {
             label: "Cookies Policy (UE)",
             href: url("/cookie-policy-ue/"),
@@ -242,38 +233,32 @@ const privacy: LegalDocument = {
 const cookie: LegalDocument = {
   metaTitle: "Cookies Policy (UE)",
   title: "Cookies Policy",
-  lead: "Informativa sull’utilizzo di cookie, archiviazione locale (localStorage) e servizi di terze parti sul sito vetrina statico di A Modo Tuo di Sabrina Ferrand, redatta in conformità al Regolamento (UE) 2016/679 (GDPR), alla Direttiva ePrivacy (2002/58/CE) e alle Linee Guida del Garante per la protezione dei dati personali.",
+  lead: "Informativa sull’utilizzo di cookie e servizi di terze parti sul sito vetrina statico di A Modo Tuo di Sabrina Ferrand, redatta in conformità al Regolamento (UE) 2016/679 (GDPR), alla Direttiva ePrivacy (2002/58/CE) e alle Linee Guida del Garante per la protezione dei dati personali.",
   lastUpdated: "Dicembre 2026",
   contactBox: ownerContact,
   sections: [
     {
       heading: "1. Cosa sono i cookie e le tecnologie simili",
       paragraphs: [
-        "I cookie sono piccoli file di testo che un sito web invia al browser dell’utente e che vengono memorizzati sul dispositivo per essere ritrasmessi allo stesso sito alla visita successiva. Tecnologie analoghe, come il localStorage del browser, consentono di salvare localmente piccole informazioni tecniche utili al funzionamento dell’interfaccia senza creare tracciamenti server-side.",
+        "I cookie sono piccoli file di testo che un sito web invia al browser dell’utente e che vengono memorizzati sul dispositivo per essere ritrasmessi allo stesso sito alla visita successiva. Tecnologie analoghe di archiviazione locale (come localStorage o sessionStorage) permettono di salvare dati direttamente nel browser.",
       ],
     },
     {
-      heading: "2. Tecnologie utilizzate direttamente da questo sito",
+      heading: "2. Assenza di cookie di prima parte e di banner di consenso",
       paragraphs: [
-        "Questo sito è una vetrina informativa statica e non utilizza cookie di profilazione, marketing o analytics di prima parte.",
-        "L’unica risorsa di memorizzazione locale impostata direttamente dal sito è una chiave tecnica di localStorage:",
-      ],
-      items: [
-        {
-          label: "Chiave amodotuo-cookie-consent",
-          text: "Archiviata esclusivamente nel localStorage del browser dell’utente per ricordare la scelta effettuata nel banner informativo sui cookie (es. chiusura o preferenze espresse). Non contiene dati personali identificativi, non viene utilizzata per tracciare la navigazione su altri siti e rimane sul dispositivo fino alla cancellazione dei dati di navigazione.",
-        },
+        "Questo sito è una vetrina informativa statica e non imposta alcun cookie di prima parte: non utilizza cookie di profilazione, marketing, tracciamento o analytics, né memorizza dati nel localStorage del browser.",
+        "Poiché all’apertura delle pagine non viene caricato alcun cookie non essenziale e i contenuti interattivi di terze parti potenzialmente soggetti a cookie (come Google Maps) sono bloccati per impostazione predefinita, il sito non utilizza un banner di consenso cookie.",
       ],
     },
     {
-      heading: "3. Servizi di terze parti incorporati",
+      heading: "3. Servizi di terze parti e caricamento su richiesta",
       paragraphs: [
-        "Pur non utilizzando strumenti di profilazione o statistica propri, alcune pagine del sito incorporano o richiamano risorse esterne fornite da Google:",
+        "Pur non impiegando strumenti di profilazione o statistica propri, il sito integra o richiama le seguenti risorse di terze parti fornite da Google:",
       ],
       items: [
         {
-          label: "Google Maps (iframe nella sezione Contatti)",
-          text: "Per mostrare la mappa interattiva della sede di Via XIII Martiri 107, il sito integra un iframe di Google Maps (maps.google.com) con caricamento differito (loading=\"lazy\") e criterio di invio del referrer ridotto (referrerpolicy=\"no-referrer-when-downgrade\"). La visualizzazione o l’interazione con la mappa può comportare l’invio di dati tecnici (come l’indirizzo IP) e l’installazione di cookie gestiti direttamente da Google.",
+          label: "Google Maps (bloccato per impostazione predefinita)",
+          text: "nella sezione Contatti la mappa interattiva non viene caricata automaticamente: nessuna richiesta verso Google Maps parte all’apertura della pagina e nessun cookie viene impostato finché l’utente non sceglie esplicitamente di cliccare sul pulsante «Carica mappa Google Maps». Una volta attivata la mappa, Google Maps (maps.google.com) può trattare dati tecnici (come l’indirizzo IP) e installare cookie di terze parti secondo le proprie policy. In alternativa è disponibile un link esterno per aprire direttamente la posizione su Google Maps.",
           link: {
             label: "Privacy Policy Google",
             href: "https://policies.google.com/privacy",
@@ -282,7 +267,7 @@ const cookie: LegalDocument = {
         },
         {
           label: "Google Fonts (fonts.googleapis.com / fonts.gstatic.com)",
-          text: "I caratteri tipografici del sito (Bodoni Moda, Poppins e Roboto) vengono caricati tramite Google Fonts. Il caricamento richiede una connessione tecnica ai server di Google, che riceve l’indirizzo IP del dispositivo per poter fornire i file dei font.",
+          text: "i caratteri tipografici del sito (Bodoni Moda, Poppins e Roboto) vengono caricati tramite Google Fonts. Il caricamento richiede una connessione tecnica ai server di Google, che riceve l’indirizzo IP del dispositivo per poter fornire i file dei font, senza finalità di profilazione da parte del sito.",
           link: {
             label: "Uso dei cookie da parte di Google",
             href: "https://policies.google.com/technologies/cookies",
@@ -318,9 +303,9 @@ const cookie: LegalDocument = {
       ],
     },
     {
-      heading: "5. Come gestire o disabilitare cookie e localStorage dal browser",
+      heading: "5. Come gestire o disabilitare i cookie dal browser",
       paragraphs: [
-        "L’utente può gestire, bloccare o eliminare in qualsiasi momento i cookie e i dati archiviati localmente (inclusa la chiave «amodotuo-cookie-consent» del localStorage) attraverso le impostazioni del proprio browser. Di seguito i riferimenti ufficiali per i principali browser:",
+        "L’utente può gestire, bloccare o eliminare in qualsiasi momento eventuali cookie di terze parti (inclusi quelli eventualmente impostati dopo aver cliccato su «Carica mappa Google Maps») attraverso le impostazioni del proprio browser. Di seguito i riferimenti ufficiali per i principali browser:",
       ],
       items: [
         {
@@ -361,7 +346,7 @@ const cookie: LegalDocument = {
         },
       ],
       afterParagraphs: [
-        "La cancellazione dei dati del sito rimuove anche la preferenza salvata nel localStorage: alla visita successiva il banner informativo tornerà a essere mostrato. La disattivazione completa dei cookie di terze parti potrebbe influire sulla corretta visualizzazione della mappa Google Maps nella sezione Contatti.",
+        "La disattivazione completa dei cookie di terze parti non impedisce la normale consultazione del sito vetrina, ma può influire sulla visualizzazione della mappa Google Maps qualora l’utente decida di attivarla nella sezione Contatti.",
       ],
     },
     {
