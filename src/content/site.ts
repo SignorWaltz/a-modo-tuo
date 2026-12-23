@@ -13,7 +13,6 @@ export const site = {
   addressShort: "Via XIII Martiri 107",
   city: "San Donà di Piave (VE)",
   vat: "P.IVA 04472690272",
-  year: 2023,
   logo: url("/images/client/logo/Logo-A-Modo-Tuo-1.png"),
   logoFull: url("/images/client/logo/Logo-A-Modo-Tuo.png"),
   logoMark: url("/images/client/logo/Logo-A-Modo-Tuo-tagliato.png"),

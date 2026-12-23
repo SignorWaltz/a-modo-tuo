@@ -492,25 +492,17 @@ function initLookbookGallery() {
   });
 }
 
-function initForms() {
-  document.querySelectorAll<HTMLFormElement>("[data-local-form]").forEach((form) => {
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const status = form.querySelector<HTMLElement>("[data-form-status]");
-      const message = form.dataset.success || "Invio completato.";
-      if (status) {
-        status.textContent = message;
-        status.classList.add("is-visible");
-      }
-      form.reset();
-    });
+function initCurrentYear() {
+  const year = String(new Date().getFullYear());
+  document.querySelectorAll<HTMLElement>("[data-current-year]").forEach((el) => {
+    el.textContent = year;
   });
 }
 
+initCurrentYear();
 initUtilityBar();
 initNav();
 initModernCarousels();
 initCarousel();
 initLookbookGallery();
 initCookieBanner();
-initForms();

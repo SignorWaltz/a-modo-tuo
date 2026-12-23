@@ -6,8 +6,6 @@ export type GalleryItem = {
   alt: string;
 };
 
-const photos = url("/images/client/photos").replace(/\/$/, "");
-
 const toNewGallery = (folder: string, count: number, alt: string): GalleryItem[] =>
   Array.from({ length: count }, (_, i) => {
     const src = url(`/images/client/new/${folder}/photo-${i + 1}.jpg`);
@@ -82,11 +80,3 @@ export const contactsPage = {
   description: "Vieni a trovarci in negozio: Via XIII Martiri 107, San Donà di Piave (VE).",
 };
 
-export const fidelityPage = {
-  label: "A modo tuo",
-  title: "Fidelity Card",
-  intro:
-    "Richiedi la tua Fidelity Card e resta aggiornata su novità e vantaggi riservati.",
-  formTitle: "Richiedi la tua Fidelity Card",
-  image: `${photos}/01112023-DSC03671.jpg`,
-};

@@ -2,6 +2,8 @@
 import Icon from "./Icon.astro";
 import { site } from "../content/site";
 import { home } from "../content/home";
+
+const currentYear = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
@@ -49,7 +51,7 @@ import { home } from "../content/home";
 
   <div class="site-footer__bottom">
     <p>
-      Copyright {site.year} – {site.legalName} – Via XIII Martiri 107 San Donà Di Piave (VE) – 30027 – {site.vat}
+      Copyright <span data-current-year>{currentYear}</span> – {site.legalName} – Via XIII Martiri 107 San Donà Di Piave (VE) – 30027 – {site.vat}
       <br />
       {
         site.footerLinks.map((link, index) => (

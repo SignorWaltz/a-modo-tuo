@@ -5,26 +5,210 @@ import { legalPages } from "../content/legal";
 const page = legalPages.cookie;
 ---
 
-<BaseLayout title={page.title} showSharedSections={false} showContactBand={false}>
+<BaseLayout title={page.metaTitle} showSharedSections={false} showContactBand={false}>
   <article class="legal container">
-    <h1 class="display-title">{page.title}</h1>
-    {page.body.map((paragraph) => <p>{paragraph}</p>)}
+    <header class="legal__header">
+      <p class="legal__eyebrow">Informativa legale</p>
+      <h1 class="display-title legal__title">{page.title}</h1>
+      <span class="divider legal__divider" aria-hidden="true"></span>
+      <p class="legal__lead">{page.lead}</p>
+      <p class="legal__updated">Ultimo aggiornamento: {page.lastUpdated}</p>
+    </header>
+
+    {page.contactBox && (
+      <aside class="legal__contact" aria-label={page.contactBox.heading}>
+        <p class="legal__contact-title">{page.contactBox.heading}</p>
+        <p>
+          <strong>{page.contactBox.name}</strong><br />
+          {page.contactBox.address}<br />
+          P.IVA: {page.contactBox.vat}<br />
+          Email: <a href={`mailto:${page.contactBox.email}`}>{page.contactBox.email}</a><br />
+          Tel / WhatsApp: <a href={page.contactBox.phoneHref}>{page.contactBox.phone}</a>
+        </p>
+      </aside>
+    )}
+
+    <div class="legal__body">
+      {page.sections.map((section) => (
+        <section class="legal__section">
+          <h2>{section.heading}</h2>
+          {section.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+          {section.items && (
+            <ul class="legal__list">
+              {section.items.map((item) => (
+                <li>
+                  {item.label && <strong>{item.label}: </strong>}
+                  {item.text}
+                  {item.link && (
+                    <>
+                      {" "}
+                      <a
+                        href={item.link.href}
+                        target={item.link.external ? "_blank" : undefined}
+                        rel={item.link.external ? "noreferrer noopener" : undefined}
+                      >
+                        {item.link.label}
+                      </a>
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+          {section.afterParagraphs?.map((paragraph) => <p>{paragraph}</p>)}
+        </section>
+      ))}
+    </div>
   </article>
 </BaseLayout>
 
 <style>
   .legal {
-    padding-block: 4rem 5rem;
-    max-width: 760px;
+    padding-block: var(--space-xl) var(--space-2xl);
+    max-width: 800px;
   }
 
-  .legal .display-title {
-    margin-bottom: 1.5rem;
-    font-size: 2.4rem;
-    letter-spacing: 0.08em;
+  .legal__header {
+    margin-bottom: var(--space-lg);
   }
 
-  .legal p {
+  .legal__eyebrow {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-gray-muted);
+  }
+
+  .legal__title {
+    margin-bottom: 0.9rem;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: 0.06em;
+    color: var(--color-black);
+  }
+
+  .legal__divider {
+    width: 120px;
+    margin-bottom: 1.4rem;
+  }
+
+  .legal__lead {
+    margin-bottom: 0.75rem;
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: var(--color-black);
+  }
+
+  .legal__updated {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--color-gray-muted);
+  }
+
+  .legal__contact {
+    margin-bottom: var(--space-lg);
+    padding: 1.25rem 1.5rem;
+    border-left: 3px solid var(--color-gold-soft);
+    background: #faf9f6;
+  }
+
+  .legal__contact-title {
+    margin: 0 0 0.4rem;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-black);
+  }
+
+  .legal__contact p:last-child {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.75;
     color: var(--color-gray);
+  }
+
+  .legal__body {
+    display: grid;
+    gap: 2.25rem;
+  }
+
+  .legal__section h2 {
+    margin: 0 0 0.9rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e6e4df;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--color-black);
+  }
+
+  .legal__section p {
+    margin: 0 0 0.9rem;
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: var(--color-gray);
+  }
+
+  .legal__section p:last-child {
+    margin-bottom: 0;
+  }
+
+  .legal__list {
+    margin: 0 0 0.9rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .legal__list:last-child {
+    margin-bottom: 0;
+  }
+
+  .legal__list li {
+    font-size: 0.96rem;
+    line-height: 1.7;
+    color: var(--color-gray);
+  }
+
+  .legal__list li::marker {
+    color: var(--color-gold-soft);
+  }
+
+  .legal__list strong,
+  .legal__contact strong {
+    color: var(--color-black);
+    font-weight: 600;
+  }
+
+  .legal a {
+    color: var(--color-black);
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold-soft);
+    text-underline-offset: 3px;
+  }
+
+  .legal a:hover {
+    color: var(--color-gray);
+    text-decoration-color: var(--color-black);
+  }
+
+  @media (max-width: 767px) {
+    .legal {
+      padding-block: var(--space-lg) var(--space-xl);
+    }
+
+    .legal__section h2 {
+      font-size: 1.25rem;
+    }
+
+    .legal__section p,
+    .legal__list li {
+      font-size: 0.94rem;
+    }
   }
 </style>

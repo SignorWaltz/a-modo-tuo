@@ -39,9 +39,9 @@ export const home = {
   outfit: {
     title: "CHI SONO",
     textHtml: [
-      "<p>Sono Sabrina e nel 2021, a San Donà di Piave, ho aperto <em>A Modo Tuo</em>.<br />Il negozio è nato da un’idea coltivata a lungo e con una buona dose di coraggio.<br />È il mio spazio di pace; qui svuoto la mente, e vorrei che fosse lo stesso per le mie clienti.</p>",
+      "<p>Sono Sabrina e nel 2021, a San Donà di Piave, ho aperto <em>A Modo Tuo</em>.<br />Il negozio è nato da un’idea coltivata a lungo e con una buona dose di coraggio. È il mio spazio di pace; qui svuoto la mente, e vorrei che fosse lo stesso per le mie clienti.</p>",
       "<p>Ho sempre lavorato nel mondo fashion, cominciando con l’intimo e le mercerie.<br /><em>L’intimo è tra i più difficili da vendere</em>, mi ripetevano. Io ho avuto la fortuna di avere una grande maestra, Barbara, che mi ha seguita e fatta appassionare ancora di più del mestiere.</p>",
-      "<p>Vendere è importante, certo, ma la tua soddisfazione viene prima ed io, con te, sarò sempre sincera.<br />Da qui non uscirai mai con un capo che non ti valorizza.<br /><strong>Dal mio negozio uscirai sempre e soltanto in un modo: <em>A Modo Tuo</em>.</strong></p>",
+      "<p>Vendere è importante, certo, ma la tua soddisfazione viene prima ed io, con te, sarò sempre sincera. Da qui non uscirai mai con un capo che non ti valorizza. <strong>Dal mio negozio uscirai sempre e soltanto in un modo: <em>A Modo Tuo</em>.</strong></p>",
     ].join(""),
     images: [
       url("/images/client/new/chi-sono/slide-1.jpg"),
