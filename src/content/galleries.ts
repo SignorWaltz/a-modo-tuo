@@ -8,7 +8,7 @@ export type GalleryItem = {
 
 const toNewGallery = (folder: string, count: number, alt: string): GalleryItem[] =>
   Array.from({ length: count }, (_, i) => {
-    const src = url(`/images/client/new/${folder}/photo-${i + 1}.jpg`);
+    const src = url(`/images/client/new/${folder}/photo-${i + 1}.webp`);
     return {
       src,
       full: src,
@@ -29,7 +29,7 @@ export const borseGallery = toNewGallery(
 );
 
 export const accessoriGallery: GalleryItem[] = Array.from({ length: 12 }, (_, i) => {
-  const src = url(`/images/client/new/accessori/slide-${i + 1}.jpg`);
+  const src = url(`/images/client/new/accessori/slide-${i + 1}.webp`);
   return {
     src,
     full: src,
@@ -68,7 +68,7 @@ export const accessoriPage = {
   title: "Accessori",
   description:
     "Accessori da A Modo Tuo a San Donà di Piave: scarpe, sciarpe, pashmine, calzini, berretti, guanti e prodotti per la cura dei capi.",
-  heroImage: url("/images/client/new/accessori/bg.jpg"),
+  heroImage: url("/images/client/new/accessori/bg.webp"),
   intro: {
     textHtml:
       "<p>Da <em>A Modo Tuo</em> trovi abbigliamento e borse, ma anche scarpe, sciarpe, pashmine e calzini, oltre a berretti, guanti o prodotti per la cura dei capi.</p>",

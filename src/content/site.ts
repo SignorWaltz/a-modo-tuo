@@ -24,12 +24,12 @@ export const site = {
   mapEmbedUrl:
     "https://maps.google.com/maps?q=Via%20XIII%20Martiri%20107%20San%20Don%C3%A0%20di%20Piave%20%28VE%29&t=m&z=13&output=embed&iwloc=near",
   hours: [
-    { day: "Lunedì", time: "9.30 – 12.30 / 16.00 – 19.30" },
-    { day: "Martedì", time: "16.00 – 19.30" },
-    { day: "Mercoledì", time: "9.30 – 12.30 / 16.00 – 19.30" },
-    { day: "Giovedì", time: "9.30 – 12.30 / 16.00 – 19.30" },
-    { day: "Venerdì", time: "9.30 – 12.30 / 16.00 – 19.30" },
-    { day: "Sabato", time: "9.30 – 12.30 / 16.00 – 19.30" },
+    { day: "Lunedì", time: "9.30 – 12.30 / 15.30 – 19.00" },
+    { day: "Martedì", time: "15.30 – 19.00" },
+    { day: "Mercoledì", time: "9.30 – 12.30 / 15.30 – 19.00" },
+    { day: "Giovedì", time: "9.30 – 12.30 / 15.30 – 19.00" },
+    { day: "Venerdì", time: "9.30 – 12.30 / 15.30 – 19.00" },
+    { day: "Sabato", time: "9.30 – 12.30 / 15.30 – 19.00" },
   ],
   utilityBar: [
     "Spedizione gratuita sopra gli 89€",

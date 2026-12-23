@@ -10,11 +10,11 @@ export const home = {
       "<p><em>In 5 anni ho seguito tante donne che volevano rinnovare il proprio armadio, ma non sapevano bene da dove iniziare.</em><br /><strong><em>Oggi, appena entrano in negozio, capisco subito di cos’hanno bisogno.</em></strong></p>",
     ctaLabel: "Scopri tutte le collezioni",
     ctaHref: site.social.instagram,
-    background: url("/images/client/new/hero/bg.jpg"),
+    background: url("/images/client/new/hero/bg.webp"),
     slides: [
-      url("/images/client/new/hero/slide-1.jpg"),
-      url("/images/client/new/hero/slide-2.jpg"),
-      url("/images/client/new/hero/slide-3.jpg"),
+      url("/images/client/new/hero/slide-1.webp"),
+      url("/images/client/new/hero/slide-2.webp"),
+      url("/images/client/new/hero/slide-3.webp"),
     ],
   },
   donna: {
@@ -30,10 +30,10 @@ export const home = {
       "https://wa.me/393934053279?text=" +
       encodeURIComponent("Ciao Sabrina, ho visto un capo che mi piace e vorrei prenotarlo!"),
     images: [
-      url("/images/client/new/chi-e-rivolto/slide-1.jpg"),
-      url("/images/client/new/chi-e-rivolto/slide-2.jpg"),
-      url("/images/client/new/chi-e-rivolto/slide-3.jpg"),
-      url("/images/client/new/chi-e-rivolto/slide-4.jpg"),
+      url("/images/client/new/chi-e-rivolto/slide-1.webp"),
+      url("/images/client/new/chi-e-rivolto/slide-2.webp"),
+      url("/images/client/new/chi-e-rivolto/slide-3.webp"),
+      url("/images/client/new/chi-e-rivolto/slide-4.webp"),
     ],
   },
   outfit: {
@@ -44,14 +44,14 @@ export const home = {
       "<p>Vendere è importante, certo, ma la tua soddisfazione viene prima ed io, con te, sarò sempre sincera. Da qui non uscirai mai con un capo che non ti valorizza. <strong>Dal mio negozio uscirai sempre e soltanto in un modo: <em>A Modo Tuo</em>.</strong></p>",
     ].join(""),
     images: [
-      url("/images/client/new/chi-sono/slide-1.jpg"),
-      url("/images/client/new/chi-sono/slide-2.jpg"),
-      url("/images/client/new/chi-sono/slide-3.jpg"),
-      url("/images/client/new/chi-sono/slide-4.jpg"),
+      url("/images/client/new/chi-sono/slide-1.webp"),
+      url("/images/client/new/chi-sono/slide-2.webp"),
+      url("/images/client/new/chi-sono/slide-3.webp"),
+      url("/images/client/new/chi-sono/slide-4.webp"),
     ],
   },
   reviews: {
     title: "COSA DICONO DI NOI",
   },
-  fabric: `${photos}/fondo-strutturato-del-tessuto-grigio-normale.jpg`,
+  fabric: `${photos}/fondo-strutturato-del-tessuto-grigio-normale.webp`,
 };

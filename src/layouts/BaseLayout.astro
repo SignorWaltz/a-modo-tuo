@@ -7,10 +7,12 @@ import Testimonials from "../components/Testimonials.astro";
 import ContactMapBand from "../components/ContactMapBand.astro";
 import CookieBanner from "../components/CookieBanner.astro";
 import { site } from "../content/site";
+import { url } from "../lib/url";
 
 interface Props {
   title?: string;
   description?: string;
+  ogImage?: string;
   showSharedSections?: boolean;
   showContactBand?: boolean;
 }
@@ -18,11 +20,14 @@ interface Props {
 const {
   title = site.name,
   description = site.description,
+  ogImage = url("/images/og-cover.jpg"),
   showSharedSections = true,
   showContactBand = true,
 } = Astro.props;
 
 const pageTitle = title.includes(site.name) ? title : `${title} - ${site.name}`;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const ogImageUrl = new URL(ogImage, Astro.site).toString();
 ---
 
 <!doctype html>
@@ -32,6 +37,18 @@ const pageTitle = title.includes(site.name) ? title : `${title} - ${site.name}`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <link rel="icon" type="image/png" href={site.favicon} />
     <link rel="apple-touch-icon" href={site.favicon} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
